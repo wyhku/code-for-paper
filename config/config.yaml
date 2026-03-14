@@ -1,0 +1,45 @@
+anomaly_detection:
+  # 3-sigma rule threshold for parameter length deviation
+  param_length:
+    sigma_threshold: 3.0
+    weight: 0.3
+  # Maximum ratio of special characters in normal requests
+  special_char_ratio:
+    max_ratio: 0.2
+    weight: 0.3
+  # SQL/script syntax structural detection weight
+  sql_structure:
+    weight: 0.4
+  # Minimum samples before baseline is considered reliable
+  min_baseline_samples: 100
+
+decision:
+  thresholds:
+    # Score >= suspicious triggers LLM agent analysis
+    suspicious: 0.3
+    # Score >= critical triggers immediate rate limiting
+    critical: 0.7
+  confidence:
+    # LLM confidence >= block executes IP block
+    block: 0.8
+    # LLM confidence in [challenge, block) issues CAPTCHA challenge
+    challenge: 0.6
+
+llm:
+  # Set via environment variable OPENAI_API_KEY or use a local model
+  model: "gpt-4o-mini"
+  max_tokens: 512
+  temperature: 0.1
+
+redis:
+  host: "localhost"
+  port: 6379
+  db: 0
+  # Baseline statistics expire after 7 days of inactivity
+  baseline_ttl: 604800
+
+policy:
+  # Default block duration in seconds
+  block_duration: 3600
+  # Rate limit: requests per minute before challenge
+  rate_limit_rpm: 100
